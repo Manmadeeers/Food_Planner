@@ -1,0 +1,29 @@
+services:
+  db:
+    build:
+      context: ./database
+      dockerfile: Dockerfile
+    container_name: foodplanner-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: foodplanner_db
+      POSTGRES_USER: foodplanner
+      POSTGRES_PASSWORD: foodplanner
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foodplanner -d foodplanner_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - app_net
+
+volumes:
+  db_data:
+
+networks:
+  app_net:
+    driver: bridge
