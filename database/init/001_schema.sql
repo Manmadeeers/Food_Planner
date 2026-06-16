@@ -57,3 +57,6 @@ CREATE TABLE weight_history (
     record_date DATE NOT NULL,
     UNIQUE (user_id, record_date)
 );
+
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
